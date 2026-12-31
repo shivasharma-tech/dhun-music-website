@@ -12,10 +12,24 @@
 8. To become an admin, sign up first, then run: `psql -U postgres -d dhun -c "UPDATE users SET role='admin' WHERE email='your@email.com';"` and log in again.
 9. To add the artist-follow feature to an existing database, run: `psql -U postgres -d dhun -f migrations/001_artist_follows.sql`
 10. To add saved albums to an existing database, run: `psql -U postgres -d dhun -f migrations/002_user_saved_albums.sql`
-11. To add playlist timestamps for library sorting, run: `psql -U postgres -d dhun -f migrations/003_playlist_created_at.sql`
+11. To add playlist timestamps for library sorting, run: `psql -U postgres -d dhun -f migrations/003_playlist_created_at
 
 ## ER Diagram
-(https://viewscreen.githubusercontent.com/markdown/mermaid?docs_host=https%3A%2F%2Fdocs.github.com\&color_mode=dark#05be6a53-daf4-4b7b-89c4-142329da7d55)
+
+```mermaid
+erDiagram
+    artists ||--o{ albums : has
+    albums ||--o{ songs : contains
+    users ||--o{ playlists : owns
+    playlists ||--o{ playlist_songs : has
+    songs ||--o{ playlist_songs : in
+    users ||--o{ user_saved_albums : saves
+    albums ||--o{ user_saved_albums : saved
+    users ||--o{ liked_songs : likes
+    songs ||--o{ liked_songs : liked
+    users ||--o{ listening_history : plays
+    songs ||--o{ listening_history : logged
+```
 
 (The `session` table is automatically created by the server.)
 
