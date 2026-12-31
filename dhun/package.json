@@ -1,0 +1,1 @@
+{"name":"dhun","private":true,"scripts":{"audio":"node make-audio.js","start":"node server.js"},"dependencies":{"bcrypt":"^6.0.0","connect-pg-simple":"^10.0.0","dotenv":"^16.4.0","express":"^5.1.0","express-rate-limit":"^7.5.0","express-session":"^1.18.0","helmet":"^8.0.0","pg":"^8.23.1"}}

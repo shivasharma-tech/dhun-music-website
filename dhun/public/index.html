@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b0a">
+  <meta name="description" content="Find your rhythm with Dhun. Your music, your mood.">
+  <title>Dhun — Find your rhythm</title>
+  <link rel="icon" type="image/png" href="images/dhun-mark.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Arabic:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Gujarati:wght@400;500;600;700&family=Noto+Sans+Gurmukhi:wght@400;500;600;700&family=Noto+Sans+Kannada:wght@400;500;600;700&family=Noto+Sans+Malayalam:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;500;600;700&family=Noto+Sans+Telugu:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar" aria-label="Main sidebar">
+    <a class="brand" href="#home" aria-label="Dhun home">
+      <img class="brand-mark" src="images/dhun-mark.png" alt="" aria-hidden="true">
+      <span class="brand-name">dhun<span class="brand-period">.</span></span>
+    </a>
+
+    <nav class="primary-nav" aria-label="Main navigation">
+      <a id="nav-home" href="#home"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></a>
+      <a id="nav-search" href="#search"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg><span>Search</span></a>
+      <a id="nav-library" href="#library"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 1 4 17.5z"/><path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20M8 7h8"/></svg><span>Your Library</span></a>
+      <a id="nav-liked" href="#liked"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 8.8c0 5.2-8.8 10-8.8 10s-8.8-4.8-8.8-10A4.6 4.6 0 0 1 12 6.6a4.6 4.6 0 0 1 8.8 2.2Z"/></svg><span>Liked Songs</span></a>
+      <a id="nav-recent" href="#recent"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><span>Recently Played</span></a>
+      <button id="open-language" class="language-nav" type="button" aria-label="Language settings" title="Language settings">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>
+        <span>Language</span>
+        <small id="language-current">EN</small>
+      </button>
+    </nav>
+
+    <div class="sidebar-library">
+      <div class="sidebar-section-heading">
+        <span>Your playlists</span>
+        <button id="newList" class="icon-button create-playlist" type="button" aria-label="Create playlist" title="Create playlist">+</button>
+      </div>
+      <div id="lists" class="playlist-links"></div>
+    </div>
+
+    <div class="sidebar-bottom">
+      <span class="sidebar-note">Made for your moments.</span>
+      <span class="sidebar-equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <div class="history-controls" aria-label="Browser history">
+        <button id="back" class="icon-button history-button" type="button" aria-label="Go back" title="Go back"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
+        <button id="fwd" class="icon-button history-button" type="button" aria-label="Go forward" title="Go forward"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
+      </div>
+      <div class="search-box">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+        <input id="search" type="text" role="searchbox" placeholder="What do you want to hear?" maxlength="50" autocomplete="off" aria-label="Search songs, artists, and albums">
+        <button id="voice-language" class="voice-language" type="button" aria-label="Voice search language: English" aria-pressed="false" title="Switch voice search to Hindi">EN</button>
+        <button id="voice-search" class="voice-search" type="button" aria-label="Search by voice" title="Search by voice">
+          <svg class="voice-mic-icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3m-4 0h8"/></svg>
+          <svg class="voice-stop-icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/></svg>
+        </button>
+        <div id="voice-status" class="voice-status" role="status" aria-live="polite" hidden>
+          <span class="voice-status-dot" aria-hidden="true"></span>
+          <span id="voice-status-text">Listening…</span>
+          <button id="voice-cancel" type="button">Cancel</button>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button id="theme" class="icon-button theme-button" type="button" aria-label="Switch to light theme" aria-pressed="false" title="Toggle theme"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></button>
+        <span id="account" class="account-slot"></span>
+      </div>
+    </header>
+
+    <section id="view" class="page-view" aria-live="polite"></section>
+  </main>
+
+  <footer class="player" aria-label="Music player">
+    <div id="now" class="player-track">
+      <div id="art" class="cover-art player-art" aria-hidden="true"><span class="cover-glyph">♫</span></div>
+      <div class="player-track-info">
+        <b id="title">Choose a song</b>
+        <small id="artist">Your soundtrack starts here</small>
+      </div>
+      <button id="player-like" class="icon-button player-like" type="button" aria-label="Like current song" title="Like current song" disabled>♡</button>
+    </div>
+
+    <div id="center" class="player-center">
+      <div class="player-controls">
+        <button id="shuffle" class="icon-button player-control" type="button" aria-label="Shuffle off" title="Shuffle"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m16 3 4 4-4 4"/><path d="M4 17c5.5 0 7.5-10 13-10h3M16 13l4 4-4 4"/><path d="M4 7h2c2 0 3.4 1.7 4.7 3.5M14 15.5c1 1 2.3 1.5 4 1.5h2"/></svg></button>
+        <button id="prev" class="icon-button player-control skip-control" type="button" aria-label="Previous song" title="Previous"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 5v14"/><path d="m19 5-10 7 10 7z"/></svg></button>
+        <button id="play" class="play-toggle" type="button" aria-label="Play" title="Play">▶</button>
+        <button id="next" class="icon-button player-control skip-control" type="button" aria-label="Next song" title="Next"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M18 5v14"/><path d="m5 5 10 7-10 7z"/></svg></button>
+        <button id="repeat" class="icon-button player-control" type="button" aria-label="Repeat off" title="Repeat"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg></button>
+      </div>
+      <div class="progress-row">
+        <span id="cur" class="time-label">0:00</span>
+        <input type="range" id="seek" value="0" max="100" aria-label="Seek through song">
+        <span id="dur" class="time-label">0:00</span>
+      </div>
+    </div>
+
+    <div id="vol" class="player-volume">
+      <button id="mute" class="icon-button player-control" type="button" aria-label="Mute" title="Mute">🔊</button>
+      <input type="range" id="volume" min="0" max="1" step="0.05" value="0.8" aria-label="Volume">
+    </div>
+  </footer>
+
+  <dialog id="authBox" class="auth-dialog">
+    <form id="authForm">
+      <button class="icon-button dialog-close" type="submit" value="close" formnovalidate aria-label="Close dialog">×</button>
+      <img class="dialog-brand" src="images/dhun-mark.png" alt="" aria-hidden="true">
+      <p class="eyebrow">WELCOME TO DHUN</p>
+      <h2>Your music, your mood.</h2>
+      <p class="dialog-copy">Sign in to save the songs you love and pick up where you left off.</p>
+      <label class="form-field"><span>Name <small>(for sign up)</small></span><input name="name" type="text" placeholder="Your name" maxlength="60" autocomplete="name"></label>
+      <label class="form-field"><span>Email</span><input name="email" type="email" placeholder="you@example.com" required autocomplete="email"></label>
+      <label class="form-field"><span>Password</span><input name="password" type="password" placeholder="At least 8 characters" required minlength="8" autocomplete="current-password"></label>
+      <p id="authError" class="auth-error" role="alert"></p>
+      <div class="auth-actions">
+        <button class="button button-primary" type="submit" value="login">Log in</button>
+        <button class="button button-secondary" type="submit" value="register">Create account</button>
+      </div>
+      <p class="auth-footnote">Your next favorite song is waiting.</p>
+    </form>
+  </dialog>
+
+  <dialog id="language-dialog" class="auth-dialog language-dialog" aria-labelledby="language-dialog-title">
+    <form method="dialog">
+      <button class="icon-button dialog-close" type="submit" value="close" aria-label="Close dialog">×</button>
+      <p class="eyebrow">DHUN SETTINGS</p>
+      <h2 id="language-dialog-title">Language</h2>
+      <label class="form-field" for="display-language">
+        <span>Website language</span>
+        <select id="display-language">
+          <option value="en">English</option>
+          <option value="hi">हिन्दी</option>
+          <option value="ml">മലയാളം</option>
+          <option value="ta">தமிழ்</option>
+          <option value="te">తెలుగు</option>
+          <option value="bho">भोजपुरी</option>
+          <option value="mr">मराठी</option>
+          <option value="bn">বাংলা</option>
+          <option value="pa">ਪੰਜਾਬੀ</option>
+          <option value="kn">ಕನ್ನಡ</option>
+          <option value="gu">ગુજરાતી</option>
+          <option value="ur">اردو</option>
+        </select>
+      </label>
+      <fieldset class="music-language-preferences">
+        <legend>Music discovery languages</legend>
+        <p>Choose languages you want to discover music in.</p>
+        <p class="music-language-note">Music language preferences are saved separately. The catalog has no reliable song-language metadata, so results are not filtered by these preferences.</p>
+        <div class="music-language-grid">
+          <label><input type="checkbox" name="music-language" value="hi"><span lang="hi">हिन्दी</span></label>
+          <label><input type="checkbox" name="music-language" value="en"><span lang="en">English</span></label>
+          <label><input type="checkbox" name="music-language" value="pa"><span lang="pa">ਪੰਜਾਬੀ</span></label>
+          <label><input type="checkbox" name="music-language" value="bho"><span lang="bho">भोजपुरी</span></label>
+          <label><input type="checkbox" name="music-language" value="mr"><span lang="mr">मराठी</span></label>
+          <label><input type="checkbox" name="music-language" value="ta"><span lang="ta">தமிழ்</span></label>
+          <label><input type="checkbox" name="music-language" value="te"><span lang="te">తెలుగు</span></label>
+          <label><input type="checkbox" name="music-language" value="ml"><span lang="ml">മലയാളം</span></label>
+          <label><input type="checkbox" name="music-language" value="bn"><span lang="bn">বাংলা</span></label>
+          <label><input type="checkbox" name="music-language" value="kn"><span lang="kn">ಕನ್ನಡ</span></label>
+          <label><input type="checkbox" name="music-language" value="gu"><span lang="gu">ગુજરાતી</span></label>
+        </div>
+      </fieldset>
+      <p id="language-error" class="auth-error" role="alert"></p>
+      <div class="auth-actions">
+        <button class="button button-primary" type="submit" value="close">Done</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="i18n.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
