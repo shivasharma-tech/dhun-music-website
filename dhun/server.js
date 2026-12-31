@@ -2,7 +2,7 @@ require('dotenv').config();
 const express = require('express'), session = require('express-session'), helmet = require('helmet');
 const rateLimit = require('express-rate-limit'), bcrypt = require('bcrypt'), crypto = require('crypto');
 const { Pool } = require('pg'), PgSessionStore = require('connect-pg-simple')(session);
-const { SESSION_SECRET, NODE_ENV, PORT = 3000 } = process.env;
+const { SESSION_SECRET, NODE_ENV,  } = process.env;
 if (!SESSION_SECRET) throw new Error('.env me SESSION_SECRET set karein');
 const prod = NODE_ENV === 'production';
 const db = new Pool();
@@ -202,4 +202,8 @@ app.use((err, req, res, next) => {
   if (status === 500) console.error(err);
   res.status(status).json({ error: status === 409 ? 'Ye pehle se maujood hai' : status === 500 ? 'Server error' : err.message });
 });
-app.listen(PORT, () => console.log(`http://localhost:${PORT}`));
+const PORT = process.env.PORT || 3000;
+
+app.listen(PORT, '0.0.0.0', () => {
+    console.log(`Dhun server running on port ${PORT}`);
+});
